@@ -1,0 +1,14 @@
+interface:
+  display_name: "Cinematic 3D"
+  short_description: "Build Three.js scenes and render films and reels"
+  default_prompt: "Use $cinematic-3d to build a 3D scene, render a short film and check the finished cut."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "cinematic-3d"
+      description: "Local video inspection, frame previews and delivery checks"
+      transport: "stdio"
+    - type: "mcp"
+      value: "blender"
+      description: "Inspect and prepare assets in a connected Blender session"
+      transport: "stdio"

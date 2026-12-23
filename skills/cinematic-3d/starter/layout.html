@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Scene</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1211;color:#f6f4ed;font:14px 'Segoe UI',sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+nav,#show{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#0a1312e6;border:1px solid #ffffff38;border-radius:15px;padding:4px;box-shadow:0 4px 28px #04090880;backdrop-filter:blur(12px)}
+button,select{font:inherit;font-weight:500;color:inherit;cursor:pointer;background:none;border:none;border-radius:10px;height:44px;padding:0 12px;min-width:44px}
+select{padding:0 5px;text-align:center}
+button{display:grid;place-items:center}
+button:hover,select:hover{background:#ffffff17}
+option{background:#14201f}
+button:focus-visible,select:focus-visible{outline:2px solid #ffd45c}
+i{height:19px;width:1px;background:#ffffff40;margin:0 5px}
+[hidden]{display:none!important}
+#show{left:auto;right:18px;transform:none;opacity:.35}
+#show:hover,#show:focus{opacity:1}
+#status{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center}
+#hint{position:fixed;bottom:88px;left:0;right:0;margin:auto;width:fit-content;padding:6px 12px;font-size:12px;letter-spacing:.25px;background:#0a1312a8;border-radius:6px;pointer-events:none;transition:opacity 1s}
+#pause::before{content:"";height:14px;width:5px;border-inline:3px solid}
+#pause.stopped::before{height:0;width:0;border:8px solid transparent;border-left:12px solid #fff;margin-left:9px}
+#hide::before,#show::before{content:"";height:8px;width:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg) translate(-2px,-2px)}
+#show::before{transform:rotate(225deg)}
+@media(max-width:820px){
+  nav{display:grid;grid-template-columns:44px 1fr 1fr 1.6fr 44px;width:calc(100% - 16px);max-width:460px;font-size:13px}
+  i{display:none}
+  select{min-width:0;width:100%;padding:0}
+  button{padding:0 4px}
+  #hide{grid-row:1;grid-column:5}
+  #reset{grid-column:2/5}
+  #hint{bottom:132px}
+}
+</style>
+</head>
+<body>
+<canvas aria-label="A 3D scene. Drag to orbit, scroll to zoom. Use arrow keys to rotate, plus and minus to zoom, and R to reset."></canvas>
+<div id="status" role="status">Loading…</div>
+<p id="hint" hidden>Drag to orbit · Scroll to zoom · H to hide controls</p>
+<nav aria-label="Scene controls" hidden>
+<button id="pause" aria-label="Pause" title="Pause or play (Space)"></button>
+<i></i>
+<select id="camera" aria-label="Camera view" title="Camera view"></select>
+<select id="light" aria-label="Lighting" title="Lighting"></select>
+<select id="look" aria-label="Film look" title="Film look"></select>
+<i></i>
+<button id="reset" title="Reset camera (R)">Reset</button>
+<button id="hide" aria-label="Hide controls" title="Hide controls (H)"></button>
+</nav>
+<button id="show" aria-label="Show controls" title="Show controls (H)" hidden></button>
+<!-- bundle -->
+</body>
+</html>
